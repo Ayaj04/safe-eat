@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "SafeEat",
+    "slug": "safeeat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "safeeat",
+    "android": {
+      "package": "edu.sanjivani.safeeat",
+      "versionCode": 1,
+      "permissions": ["CAMERA"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "allowBackup": false
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a packaged-food label to extract its text.",
+          "cameraPermission": "Photograph a packaged-food label.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "web": { "bundler": "metro", "name": "SafeEat" },
+    "extra": {
+      "privacy": "Label images are processed in memory and are not stored on the API."
+    }
+  }
+}

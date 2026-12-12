@@ -1,0 +1,28 @@
+{
+  "name": "@safeeat/api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env server.ts",
+    "start": "tsx --env-file-if-exists=.env server.ts",
+    "migrate": "tsx --env-file-if-exists=.env migrate.ts",
+    "seed": "tsx --env-file-if-exists=.env seed.ts"
+  },
+  "dependencies": {
+    "@safeeat/core": "1.0.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.5.0",
+    "pg": "^8.16.0",
+    "zod": "^4.6.7",
+    "google-auth-library": "^9.15.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2",
+    "@types/cors": "^2.8.18",
+    "@types/pg": "^8.15.2",
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

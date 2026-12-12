@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE users (id uuid PRIMARY KEY, email text NOT NULL UNIQUE, password_hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE profiles (user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, version integer NOT NULL, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE auth_sessions (id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, access_hash text NOT NULL UNIQUE, refresh_hash text NOT NULL UNIQUE, access_expires timestamptz NOT NULL, refresh_expires timestamptz NOT NULL);
+CREATE INDEX auth_sessions_user ON auth_sessions(user_id);
+CREATE TABLE product_snapshots (id uuid PRIMARY KEY, external_id text NOT NULL, fetched_at timestamptz NOT NULL, data jsonb NOT NULL);
+CREATE INDEX product_external ON product_snapshots(external_id, fetched_at DESC);
+CREATE TABLE analyses (id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, product_snapshot_id uuid REFERENCES product_snapshots(id), created_at timestamptz NOT NULL, payload_hash text NOT NULL, data jsonb NOT NULL);
+CREATE INDEX analyses_user_created ON analyses(user_id, created_at DESC);
+CREATE TABLE chat_messages (id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, analysis_id uuid NOT NULL REFERENCES analyses(id) ON DELETE CASCADE, role text NOT NULL CHECK (role IN ('user','assistant')), text text NOT NULL, source text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX chat_owner_analysis ON chat_messages(user_id,analysis_id,created_at);
+CREATE TABLE ingredient_rules (version text PRIMARY KEY, data jsonb NOT NULL, seeded_at timestamptz NOT NULL DEFAULT now());
+INSERT INTO schema_migrations(version) VALUES ('001');

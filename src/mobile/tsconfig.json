@@ -1,0 +1,9 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "paths": { "@safeeat/core": ["../core/index.ts"] }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "../core/**/*.ts"]
+}

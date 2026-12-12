@@ -1,0 +1,45 @@
+{
+  "name": "safeeat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "src/core",
+    "src/api",
+    "src/mobile"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/patch-expo-tar.cjs",
+    "dev:api": "npm run dev -w @safeeat/api",
+    "dev:mobile": "npm run start -w @safeeat/mobile",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @safeeat/mobile",
+    "test": "tsx --test tests/*.test.ts",
+    "db:migrate": "npm run migrate -w @safeeat/api",
+    "db:seed": "npm run seed -w @safeeat/api",
+    "evaluate": "tsx scripts/evaluate.ts",
+    "dev:fixtures": "tsx scripts/fixture-api.ts",
+    "preview": "tsx scripts/serve-preview.ts",
+    "test:browser": "playwright test",
+    "test:live-products": "tsx scripts/live-products.ts",
+    "format": "prettier --write src tests scripts docs reports evaluation README.md package.json tsconfig.json playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "prettier": "^3.6.0",
+    "supertest": "^7.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.35",
+    "tar": "^8.1.7",
+    "image-size": "^2.3.0",
+    "uuid": "^11.1.1",
+    "minimatch@>=7": "^11.0.12"
+  }
+}

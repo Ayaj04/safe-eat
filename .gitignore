@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.expo/
+dist/
+coverage/
+*.log
+*.keystore
+*.jks
+*service-account*.json
+src/mobile/android/
+src/mobile/ios/
+evaluation/private/
+.tools/
+test-results/
+playwright-report/
