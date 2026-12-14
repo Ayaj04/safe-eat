@@ -36,6 +36,8 @@ export async function api<T = any>(
   } = {},
 ): Promise<T> {
   let response: Response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
   try {
     response = await fetch(API_URL + path, {
       method: options.method ?? "GET",
@@ -47,14 +49,17 @@ export async function api<T = any>(
       },
       body:
         options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: AbortSignal.timeout(30000),
+      signal: controller.signal,
     });
-  } catch {
+  } catch (error) {
+    if (__DEV__) console.warn("SafeEat API request failed:", error);
     throw new ApiError(
       "Cannot reach SafeEat. Check your connection or continue offline.",
       0,
       "offline",
     );
+  } finally {
+    clearTimeout(timeout);
   }
   if (
     response.status === 401 &&
