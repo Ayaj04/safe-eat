@@ -21,4 +21,8 @@ Production prerequisites: HTTPS reverse proxy; deliberate trusted-proxy configur
 
 Dependency audit is recorded in `VERIFICATION.md`. Overrides patch affected leaf dependencies and are checked by tests/bundle export; native Android generation still needs SDK/JDK verification. Remaining moderate toolchain advisories require an evaluated Expo/React Native upgrade before public release. Do not force-upgrade native dependencies without rebuilding device flows.
 
+Metro 0.83's asset loader passes image file paths to the `image-size` 1 API. The patched `image-size` 2 API requires `imageSizeFromFile` for paths. `npm ci` also runs the version-checked `scripts/patch-metro-image-size.cjs`; the Android development launch bundle was fetched successfully after this fix. Remove this patch when upgrading Metro and verify device loading again.
+
+The project uses Expo SDK 54. A phone with Expo Go SDK 58 reports an incompatible-project error before SafeEat opens. Install the matching [Expo Go SDK 54 Android build](https://expo.dev/go?device=true&platform=android&sdkVersion=54), then scan the development QR code again.
+
 `npm ci` runs `scripts/patch-expo-tar.cjs`: a narrow, idempotent patch for Expo CLI **54.0.28**. Expo expects tar 7's writable extractor; tar 8 security fixes require an explicit input stream and `onEntry`. The script adapts only that call, preserves path protections and hash computation, and refuses unfamiliar CLI versions. Native prebuild was exercised after the patch. Remove this compatibility patch when upgrading to an Expo CLI with native tar 8 support; don't silently bypass its version check.

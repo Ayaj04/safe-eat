@@ -9,7 +9,7 @@
     "src/mobile"
   ],
   "scripts": {
-    "postinstall": "node scripts/patch-expo-tar.cjs",
+    "postinstall": "node scripts/patch-expo-tar.cjs && node scripts/patch-metro-image-size.cjs",
     "dev:api": "npm run dev -w @safeeat/api",
     "dev:mobile": "npm run start -w @safeeat/mobile",
     "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @safeeat/mobile",
