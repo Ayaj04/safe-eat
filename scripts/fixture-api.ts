@@ -42,11 +42,12 @@ const app = createApp({
   ocr: fixtureOcr,
   chat: fixtureChat,
   corsOrigin: "http://localhost:8081",
-  test: true,
+  test: process.env.FIXTURE_HOST ? false : true,
 });
-const server = app.listen(4000, "127.0.0.1", () =>
+const host = process.env.FIXTURE_HOST || "127.0.0.1";
+const server = app.listen(4000, host, () =>
   console.log(
-    "SYNTHETIC FIXTURE API on http://127.0.0.1:4000. Memory database resets on restart. No live cloud integrations.",
+    `SYNTHETIC FIXTURE API on http://${host}:4000. Memory database resets on restart. No live cloud integrations.`,
   ),
 );
 for (const signal of ["SIGINT", "SIGTERM"])

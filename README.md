@@ -90,6 +90,8 @@ npm run web -w @safeeat/mobile
 
 The fixture API uses an embedded temporary PostgreSQL engine, resets on restart, and labels provider output as synthetic. With the regular PostgreSQL API, `PROVIDER_MODE=fixture` switches only OCR and chat to fixtures; product lookup remains live. Fixture mode is refused in production.
 
+For a phone on the same private Wi-Fi, set `FIXTURE_HOST` to your PC's LAN address before `npm run dev:fixtures`, and set the mobile `EXPO_PUBLIC_API_URL` to `http://<that-address>:4000`. This opts into LAN access and enables the normal API rate limits. Keep this temporary service on a trusted network; its in-memory accounts disappear when it stops.
+
 ## Configure live providers
 
 **Open Food Facts:** No API key is needed. Search submits only when the user presses Search. The backend sends the identifying `OFF_USER_AGENT`, limits outbound requests, caches responses briefly, and shows source/fetch time. A database record with no ingredient text does not establish safety. See [Open Food Facts API guidance](https://openfoodfacts.github.io/openfoodfacts-server/api/).
